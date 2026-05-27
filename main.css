@@ -1,0 +1,216 @@
+body {
+    font-family: Arial, sans-serif;
+    background-image: linear-gradient(-85deg, #0800ff, #688db1, #898888,#230022);
+    background-size: 400% 400%;
+    animation: mover-degrade 10s ease infinite;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column; /* Organiza o Card e o Resultado um embaixo do outro verticalmente */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    perspective: 1200px; /* Perspectiva aumentada para suavizar a distorção visual */
+}
+
+@keyframes mover-degrade {
+    0% { background-position: 0% 50% }
+    50% { background-position: 100% 50% }
+    100% { background-position: 0% 50% }
+}
+
+h1 {
+    color: #ffffff;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    font-size: 2.0rem;
+    text-align: center;
+    margin: 0 0 30px 0;
+    width: 100%;
+    letter-spacing: 0.5px;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+    width: 600px;
+    height: 520px; /* Reduzido levemente para equilibrar o espaço com o resultado */
+    padding: 30px 20px;
+    border-radius: 24px;
+    text-align: center;
+    box-sizing: border-box;
+    
+    /* Vidro Cristalino Esfumaçado */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    
+    /* Bordas simétricas de vidro lapidado */
+    border-top: 1px solid rgba(255, 255, 255, 0.45);
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    
+    /* Profundidade interna + Sombras externas realistas */
+    box-shadow: 
+        inset 0 2px 4px rgba(255, 255, 255, 0.4),
+        inset 0 -10px 30px rgba(0, 0, 0, 0.15),
+        0 20px 40px rgba(0, 0, 0, 0.35),
+        0 30px 70px rgba(8, 0, 255, 0.15);
+    
+    /* Card começa 100% reto e plano para remover o aspecto torto */
+    transform: rotateX(0deg) rotateY(0deg);
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    transform-style: preserve-3d;
+}
+
+/* Camada interna do líquido simulando refração volumétrica */
+.card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 50%),
+                radial-gradient(circle at 65% 65%, rgba(104, 141, 177, 0.3) 0%, rgba(104, 141, 177, 0) 60%);
+    opacity: 0.3; /* Visibilidade sutil em repouso */
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: 1;
+    transform: translateZ(-10px);
+}
+
+/* Hover Interativo: Inclinação 3D dinâmica refinada e muito sutil */
+.card:hover {
+    transform: rotateX(3deg) rotateY(-1.5deg) translateY(-5px);
+    border-top-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 
+        inset 0 2px 8px rgba(255, 255, 255, 0.6),
+        inset 0 -15px 40px rgba(0, 0, 0, 0.2),
+        0 30px 60px rgba(0, 0, 0, 0.45),
+        0 40px 90px rgba(8, 0, 255, 0.25);
+}
+
+/* Intensifica o movimento do líquido interno no hover */
+.card:hover::before {
+    opacity: 1;
+    animation: fluido 7s linear infinite;
+}
+
+/* Parallax interno para destacar textos do fundo */
+h1, #text, label, input, button, br {
+    position: relative;
+    z-index: 2;
+    transform: translateZ(25px);
+}
+
+#text {
+    color: #ffffff;
+    font-size: 1.3rem;
+    margin-bottom: 25px;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    font-weight: 500;
+}
+
+label {
+    color: #ffffff;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Input com contraste reforçado para não prejudicar a visão das letras */
+input[type='text'] {
+    width: 65%;
+    padding: 14px 20px;
+    background: rgba(0, 0, 0, 0.25); /* Fundo mais escuro garante leitura perfeita da digitação */
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 14px;
+    color: #ffffff;
+    font-size: 1.1rem;
+    outline: none;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
+    transition: all 0.3s ease;
+}
+
+input[type='text']:focus {
+    background: rgba(0, 0, 0, 0.4);
+    border-color: #688db1;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.5), 0 0 20px rgba(104, 141, 177, 0.5);
+}
+
+button {
+    padding: 16px 36px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.08) 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    border-left: 1px solid rgba(255, 255, 255, 0.4);
+    border-right: 1px solid rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 14px;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+button:hover {
+    background: #41414153;
+    color: #ffffff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.644);
+    transform: translateZ(35px) scale(1.03);
+}
+
+/* Área de Resultado reformulada: Não fica mais flutuando de forma fixa */
+#resultado {
+    margin-top: 25px; /* Empurra para baixo do card organizadamente */
+    width: 600px; /* Mantém a largura idêntica ao card superior */
+    min-height: 60px;
+    padding: 15px;
+    border-radius: 16px;
+    color: #000000;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    box-sizing: border-box;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    
+    /* Efeito de Vidro secundário apenas se houver conteúdo interno */
+    background: rgb(255, 255, 255);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+    
+    /* Transição suave caso o Javascript insira dados dinamicamente */
+    transition: all 0.4s ease;
+}
+
+/* Se a div #resultado estiver totalmente vazia no HTML inicial, ela fica invisível e não ocupa espaço */
+#resultado:empty {
+    display: none;
+}
+
+/* Animação orgânica de distorção fluida */
+@keyframes fluido {
+    0% {
+        transform: translateZ(-10px) rotate(0deg);
+        border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    }
+    50% {
+        border-radius: 60% 40% 30% 70% / 50% 60% 40% 65%;
+    }
+    100% {
+        transform: translateZ(-10px) rotate(360deg);
+        border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    }
+    
+}
